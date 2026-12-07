@@ -1,0 +1,11 @@
+VIDEOS REALES DE LOS PASOS (opcional)
+Guarda aquí tus videos de una persona bailando cada paso, con el nombre del paso:
+  hh-rebote.mp4  hh-lateral.mp4  hh-pump.mp4
+  sa-basico.mp4  sa-cadera.mp4   sa-giro.mp4
+  ba-basico.mp4  ba-cadera.mp4   ba-ola.mp4
+  bl-plie.mp4    bl-brazos.mp4   bl-pirueta.mp4
+  kp-impacto.mp4 kp-salto.mp4    kp-giro.mp4
+  rg-rebote.mp4  rg-lateral.mp4  rg-brazos.mp4
+  ct-respiracion.mp4 ct-caida.mp4 ct-espiral.mp4
+(también sirve .webm). Si el video existe, DanceFlow lo muestra en lugar del muñeco.
+Usa solo videos propios o con permiso de quien aparece y del autor.

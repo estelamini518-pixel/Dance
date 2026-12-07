@@ -1,0 +1,160 @@
+DANCEFLOW — PWA PARA PRÁCTICA DE BAILE
+
+REQUISITOS
+- Node.js no es obligatorio. Puedes usar Visual Studio Code y la extensión Live Server.
+- Para probar el Service Worker, la instalación y las notificaciones debes abrir la
+  aplicación desde localhost o HTTPS; no basta con abrir index.html haciendo doble clic.
+- El buscador de música (Zona musical) necesita conexión a internet, ya que consulta
+  la API pública de iTunes. El resto de la app funciona sin conexión.
+
+CÓMO EJECUTAR
+1. Descomprime la carpeta.
+2. Abre la carpeta DanceFlow_PWA en Visual Studio Code.
+3. Instala la extensión Live Server si no la tienes.
+4. Haz clic derecho en index.html y selecciona "Open with Live Server".
+5. Explora los estilos, los pasos, el juego DanceBeat, la música, la calma y los comentarios.
+6. Para probar el modo offline: abre la app una vez, espera a que cargue, desconecta
+   Internet y recarga. Los archivos esenciales se guardan en caché. Las fuentes de
+   Google y el buscador de música pueden no estar disponibles sin conexión; la
+   tipografía usa una alternativa y la Zona musical avisa que no hay internet.
+
+CÓMO PROBAR LA INSTALACIÓN (INSTALABLE)
+1. Con la app abierta en Chrome/Edge (vía Live Server), espera unos segundos.
+2. Verás el botón "⤓ Instalar app" en la barra superior (o el ícono de instalación
+   en la barra de direcciones del navegador).
+3. Haz clic y confirma: la app se instalará como aplicación independiente, con su
+   propio ícono y sin la barra del navegador.
+4. En Android/Chrome también aparece el banner nativo "Agregar a pantalla de inicio".
+5. En iPhone (Safari) la instalación se hace manualmente: botón Compartir →
+   "Agregar a pantalla de inicio" (Safari no dispara el botón automático).
+
+CÓMO PROBAR LAS NOTIFICACIONES
+1. Ve a la sección "Avisos" (#notificaciones) y pulsa "Activar notificaciones".
+2. El navegador pedirá permiso: acepta.
+3. Pulsa "Probar recordatorio" para ver una notificación de ejemplo.
+4. Completa cualquier rutina, o juega DanceBeat y supera tu mejor puntaje: en ambos
+   casos recibirás una notificación automática.
+IMPORTANTE: estas son notificaciones LOCALES, disparadas por la propia app/Service
+Worker en el dispositivo del usuario. No requieren servidor y funcionan perfecto para
+esta práctica. El service-worker.js también incluye un listener para 'push' real
+(notificaciones enviadas desde un servidor con claves VAPID), listo para usarse si
+en el futuro se agrega un backend propio — por ahora ese bloque permanece inactivo.
+
+CÓMO JUGAR DANCEBEAT (minijuego de ritmo)
+1. Ve a la sección "Juego" (#juego).
+2. Elige dificultad: Fácil, Medio o Difícil.
+3. Presiona "Comenzar juego": van a caer notas de colores por 4 carriles.
+4. En computadora usa las teclas D, F, J, K (una por carril). En celular, toca los
+   botones de colores debajo del tablero, justo cuando la nota llegue a la línea
+   inferior brillante.
+5. Cada acierto suma puntos (Perfecto > Genial > Bien) y aumenta tu combo; un fallo
+   reinicia el combo. Al terminar, verás tu puntaje, tu mejor combo y tu precisión.
+6. Tu mejor puntaje se guarda en este dispositivo y se usa para:
+   - Calcular tu nivel (Principiante / Intermedio / Experto), visible en "Juego" y
+     en "Progreso".
+   - Desbloquear la coreografía "Contemporáneo" al llegar a 2000 puntos.
+   La coreografía "Reggaetón" se desbloquea completando 3 rutinas en la sección
+   "Rutinas". Las tarjetas bloqueadas muestran el avance actual (por ejemplo,
+   "1 / 3 rutinas") y se desbloquean solas, con un aviso y una notificación.
+
+ZONA MUSICAL (integración de API de terceros)
+La sección "Música" (#musica) consulta la API pública y gratuita de iTunes Search
+(https://itunes.apple.com/search) para buscar canciones y reproducir un adelanto de
+30 segundos de cada una. No requiere API key ni registro, por lo que funciona apenas
+se abre el proyecto; solo necesita que el dispositivo tenga internet en ese momento.
+Esto cumple con el punto de la rúbrica sobre integración de una API externa.
+
+BAILARÍN QUE ENSEÑA LOS PASOS (sección "Pasos", #pasos)
+Un instructor animado (dibujado con SVG, sin imágenes ni videos) baila cada paso al
+ritmo indicado. Su pierna/brazo izquierdo es rosa y el derecho es celeste. Puedes:
+- elegir estilo y paso (21 pasos en 7 estilos), pausar, ir al anterior/siguiente;
+- cambiar la velocidad (Lento / Medio / Normal / Rápido) y activar el modo espejo;
+- activar el "Sonido del compás" (clic de metrónomo) y seguir la cuenta 1-2-3...;
+- marcar el paso como aprendido (cuenta para tu nivel en "Progreso").
+Cada paso tiene el botón "Ver a un bailarín real hacer este paso", que abre en YouTube
+una búsqueda de tutoriales con personas reales (necesita internet). El instructor animado
+sirve para seguir la cuenta y el compás.
+Reggaetón y Contemporáneo siguen bloqueados hasta cumplir su reto. El bailarín
+del inicio es el mismo motor (dancer.js + dance-steps.js + academy.js).
+
+CENTRO DE CALMA (sección "Calma", #calma)
+MÚSICA REAL: elige Piano, Meditación, Naturaleza, Zen o Guitarra y escucha canciones
+reales (adelantos de 30 s de iTunes, necesita internet); pasan solas a la siguiente y
+suenan junto con la meditación, con fade-out al terminar.
+SONIDOS DE LA MEZCLA: se generan en el propio dispositivo con Web Audio (sin archivos de audio y
+sin internet): armonía suave, lluvia, olas, viento y cuencos. Elige un ambiente o
+mezcla cada sonido, ajusta el volumen, escoge 5/10/15/20 minutos y sigue el círculo
+de respiración (inhala 4 s, sostén 2 s, exhala 6 s). Al terminar el sonido se
+apaga poco a poco, se suman los minutos a "Progreso" y llega una notificación.
+
+COMENTARIOS DEL CENTRO DE CALMA (al final de la sección "Calma", #comunidad)
+Cualquier persona deja un comentario; el administrador responde debajo, como en un
+blog, y puede eliminar comentarios o respuestas. Quien comentó recibe un aviso
+cuando llega una respuesta. Funciona en dos modos que la app elige sola:
+1) Modo demostración (Live Server o cualquier hosting estático): los comentarios se
+   guardan en ESTE navegador. Al pulsar "Soy administrador" por primera vez creas tu
+   contraseña. Sirve para mostrar la función, pero otros dispositivos no ven los
+   comentarios y esa contraseña no es segura frente a alguien con conocimientos
+   técnicos (todo vive en el navegador).
+2) Modo servidor (recomendado para compartir): requiere Node.js 18 o superior.
+   En la carpeta del proyecto ejecuta:   node server/server.js
+   y abre http://localhost:3000 (para otro puerto: PORT=4000 node server/server.js).
+   Todos los visitantes ven los mismos comentarios (se guardan en
+   server/data/comments.json). La contraseña de administrador se genera sola la
+   primera vez, se muestra en la consola y queda en server/data/admin-password.txt;
+   o define la tuya:  DANCEFLOW_ADMIN="mi-clave" node server/server.js
+   (en Windows PowerShell: $env:DANCEFLOW_ADMIN="mi-clave"; node server/server.js).
+   El servidor no necesita instalar paquetes, limita la frecuencia de comentarios e
+   intentos de acceso, y no publica nada fuera de los archivos de la app.
+   Importante: sin HTTPS, no uses la contraseña real de otras cuentas.
+Nota: la instalación como PWA y las notificaciones funcionan igual en ambos modos.
+
+ARCHIVOS
+- index.html: estructura y contenido de la aplicación.
+- styles.css: diseño neón (morado, rosa y violeta), animaciones de aparición al
+  hacer scroll, estilos del juego y de la zona musical, adaptable a móvil y escritorio.
+- app.js: estado general (rutinas, mejor puntaje, nivel), selección de estilos,
+  sistema de desbloqueo, instalación, notificaciones y animaciones de scroll. Expone
+  "window.DanceFlowAPI" para que game.js y music.js compartan datos y funciones.
+- game.js: lógica del minijuego de ritmo DanceBeat (carriles, puntaje, combo,
+  dificultad, guardado del mejor puntaje).
+- dancer.js: motor del bailarín (esqueleto SVG animado).
+- dance-steps.js: biblioteca de 21 pasos de baile (poses, cuentas y consejos).
+- academy.js: pantalla de "Pasos" y bailarín del inicio.
+- meditation.js: centro de calma (sonidos generados, temporizador, respiración).
+- comments.js: blog de comentarios (modo local y modo servidor).
+- server/server.js: servidor opcional sin dependencias para compartir comentarios.
+- music.js: buscador de canciones con la API de iTunes y reproducción de adelantos.
+- manifest.json: configuración de instalación de la PWA (incluye íconos PNG normales
+  y "maskable" para Android/escritorio).
+- service-worker.js: caché, funcionamiento sin conexión y manejo de notificaciones.
+- icon.svg / icon-192.png / icon-512.png: ícono de la app en distintos formatos.
+- icon-maskable-192.png / icon-maskable-512.png: versión del ícono con zona de
+  seguridad para que Android no recorte el diseño al instalar.
+
+NOTA ACADÉMICA
+La práctica implementa los requisitos técnicos indicados en la rúbrica proporcionada:
+- PWA instalable: manifest completo con íconos "any" y "maskable", botón de
+  instalación con beforeinstallprompt.
+- Notificaciones: permiso del usuario, Service Worker con showNotification,
+  notificationclick, y soporte opcional para push real desde un backend futuro.
+- Integración de API de terceros: buscador de música con la API pública de iTunes
+  Search (sin necesidad de clave ni backend propio).
+- Elemento distintivo: minijuego de ritmo DanceBeat, con puntaje, combo, niveles
+  (Principiante/Intermedio/Experto) y desbloqueo de nuevas coreografías (Reggaetón y
+  Contemporáneo) a medida que el usuario practica y juega.
+Si el docente exige además una API de terceros distinta a la de música, puede
+agregarse y documentarse por separado.
+
+NOVEDADES: MÚSICA DE DANCEBEAT, VIDEOS Y CALMA
+- DanceBeat ahora suena: una canción compuesta (batería, bajo, acordes y melodía)
+  se genera en el dispositivo y las notas caen al ritmo de la melodía; cada acierto
+  suena como una nota. Cada dificultad tiene su propia canción y tempo.
+- Videos reales de los pasos: pon tus videos en la carpeta videos/ (ver videos/LEEME.txt);
+  si existe videos/<id>.mp4, se muestra en lugar del muñeco animado.
+- Los comentarios ahora están dentro del Centro de calma y la música real de
+  relajación (adelantos de iTunes) se elige desde ese mismo centro.
+
+PANTALLA SPLASH
+Al abrir la app aparece una pantalla de bienvenida (ícono, nombre y barra de carga) una vez por sesión.
+Al instalarla en Android, el sistema también muestra su propio splash con el ícono y el color del manifiesto.

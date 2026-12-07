@@ -1,0 +1,22 @@
+{
+  "id": "./index.html",
+  "name": "DanceFlow - Encuentra tu ritmo",
+  "short_name": "DanceFlow",
+  "description": "Descubre estilos de baile y practica rutinas a tu ritmo.",
+  "lang": "es-MX",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "portrait-primary",
+  "background_color": "#100d20",
+  "theme_color": "#100d20",
+  "categories": ["lifestyle", "education", "fitness", "games", "music"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

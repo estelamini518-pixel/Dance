@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#100d20" />
+  <meta name="description" content="DanceFlow: descubre estilos de baile, practica rutinas, juega DanceBeat y desbloqueá nuevas coreografías, incluso sin conexión." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DanceFlow" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>DanceFlow | Encuentra tu ritmo</title>
+</head>
+<body>
+  <div class="splash" id="splash" role="presentation" aria-hidden="true">
+    <img src="icon-192.png" width="96" height="96" alt="" />
+    <h1>DanceFlow</h1>
+    <p>Aprende · Juega · Respira</p>
+    <div class="splash-bar"><i></i></div>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="DanceFlow inicio"><span class="brand-mark">DF</span><span>Dance<span class="accent">Flow</span></span></a>
+    <nav aria-label="Navegación principal"><a href="#estilos">Estilos</a><a href="#pasos">Pasos</a><a href="#rutinas">Rutinas</a><a href="#juego">Juego</a><a href="#musica">Música</a><a href="#calma">Calma</a><a href="#progreso">Progreso</a><a href="#notificaciones">Avisos</a></nav>
+    <div class="topbar-actions">
+      <button class="button secondary small hidden" id="installButton" type="button">⤓ Instalar app</button>
+      <span class="connection" id="connectionStatus"><i></i> Conectado</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">TU ESPACIO · TU RITMO · TU ESCENARIO</p>
+        <h1>Que el mundo<br/>siga tu <span class="gradient-text">ritmo.</span></h1>
+        <p class="hero-text">Descubre nuevos estilos, aprende pasos, juega al ritmo de la música y convierte cada momento en una pista de baile.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#pasos">Aprender a bailar <span>↗</span></a>
+          <a class="button secondary" href="#juego">🎮 Jugar DanceBeat</a>
+        </div>
+        <div class="hero-stats"><div><strong id="heroStyleCount">07</strong><span>estilos disponibles</span></div><div><strong>10 min</strong><span>para empezar</span></div><div><strong id="heroBestScore">0</strong><span>mejor puntaje</span></div></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Bailarín animado en tono neón">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-glow"></div>
+        <div class="hero-dancer" id="heroDancer"></div>
+        <div class="floating-note note-one">♪</div><div class="floating-note note-two">♫</div>
+        <div class="art-label"><span class="live-dot"></span> TU PRÓXIMO MOVIMIENTO</div>
+      </div>
+    </section>
+
+    <section class="section" id="estilos">
+      <div class="section-heading reveal"><div><p class="eyebrow">ENCUENTRA TU VIBE</p><h2>¿Qué te mueve?</h2></div><p>Elige un estilo y descubre sus primeros pasos. Algunos se desbloquean jugando y practicando.</p></div>
+      <div class="style-grid" id="styleGrid">
+        <button class="style-card hiphop reveal" data-style="Hip-hop"><span class="style-icon">↗</span><span class="style-number">01 / URBANO</span><strong>Hip-hop</strong><span class="style-desc">Actitud, energía y libertad.</span><span class="card-link">Ver pasos <b>↗</b></span></button>
+        <button class="style-card salsa reveal" data-style="Salsa"><span class="style-icon">✺</span><span class="style-number">02 / LATINO</span><strong>Salsa</strong><span class="style-desc">Ritmo, vueltas y sabor.</span><span class="card-link">Ver pasos <b>↗</b></span></button>
+        <button class="style-card bachata reveal" data-style="Bachata"><span class="style-icon">♡</span><span class="style-number">03 / LATINO</span><strong>Bachata</strong><span class="style-desc">Conexión y movimiento.</span><span class="card-link">Ver pasos <b>↗</b></span></button>
+        <button class="style-card ballet reveal" data-style="Ballet"><span class="style-icon">✧</span><span class="style-number">04 / CLÁSICO</span><strong>Ballet</strong><span class="style-desc">Equilibrio, técnica y elegancia.</span><span class="card-link">Ver pasos <b>↗</b></span></button>
+        <button class="style-card kpop reveal" data-style="K-pop"><span class="style-icon">♫</span><span class="style-number">05 / POP</span><strong>K-pop</strong><span class="style-desc">Coreografías llenas de energía.</span><span class="card-link">Ver pasos <b>↗</b></span></button>
+        <button class="style-card reggaeton locked reveal" data-style="Reggaetón" data-unlock="routines" data-unlock-value="3" id="styleReggaeton">
+          <span class="style-icon lock-icon">🔒</span><span class="style-number">06 / URBANO</span><strong>Reggaetón</strong>
+          <span class="style-desc">Se desbloquea completando 3 rutinas.</span>
+          <span class="card-link lock-req" id="reqReggaeton">0 / 3 rutinas</span>
+        </button>
+        <button class="style-card contemporaneo locked reveal" data-style="Contemporáneo" data-unlock="score" data-unlock-value="2000" id="styleContemporaneo">
+          <span class="style-icon lock-icon">🔒</span><span class="style-number">07 / ARTÍSTICO</span><strong>Contemporáneo</strong>
+          <span class="style-desc">Se desbloquea al llegar a 2000 pts en DanceBeat.</span>
+          <span class="card-link lock-req" id="reqContemporaneo">0 / 2000 pts</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="academy-section" id="pasos">
+      <div class="section-heading reveal"><div><p class="eyebrow">APRENDE EN VIVO</p><h2>Aprende los <span class="gradient-text">pasos.</span></h2></div><p>Mira cómo baila tu instructor, sigue el compás y practica a tu velocidad. Los estilos bloqueados se activan jugando.</p></div>
+      <div class="academy-grid">
+        <div class="academy-stage reveal">
+          <div class="stage-top"><span class="stage-style" id="academyStyleLabel">Hip-hop</span><span class="stage-level" id="academyLevel"></span></div>
+          <div class="stage-canvas" id="academyStage"><div class="stage-count" id="academyCount" aria-hidden="true">1</div></div>
+          <p class="stage-cue" id="academyCue">Presiona ▶ para ver el paso.</p>
+          <div class="beat-dots" id="academyBeats" aria-hidden="true"></div>
+          <div class="stage-legend"><span><i class="dot l"></i> Tu izquierda</span><span><i class="dot r"></i> Tu derecha</span></div>
+          <div class="stage-controls">
+            <button class="ctl" id="academyPrev" type="button" aria-label="Paso anterior">⏮</button>
+            <button class="ctl primary" id="academyPlay" type="button" aria-label="Pausar" aria-pressed="true">⏸</button>
+            <button class="ctl" id="academyNext" type="button" aria-label="Paso siguiente">⏭</button>
+          </div>
+          <div class="stage-options">
+            <div class="speed" id="academySpeed" role="group" aria-label="Velocidad">
+              <button class="chip" data-speed="0.5" type="button">Lento</button>
+              <button class="chip" data-speed="0.75" type="button">Medio</button>
+              <button class="chip active" data-speed="1" type="button">Normal</button>
+              <button class="chip" data-speed="1.25" type="button">Rápido</button>
+            </div>
+            <label class="toggle"><input type="checkbox" id="academyMirror" checked /> Modo espejo</label>
+            <label class="toggle"><input type="checkbox" id="academyClick" /> Sonido del compás</label>
+          </div>
+        </div>
+        <div class="academy-panel reveal">
+          <div class="style-tabs" id="academyTabs" role="tablist" aria-label="Estilos de baile"></div>
+          <div class="step-list" id="academySteps"></div>
+          <div class="step-detail">
+            <h3 id="stepName"></h3>
+            <p id="stepDesc"></p>
+            <ul id="stepTips"></ul>
+            <a class="button primary full real-dancer" id="stepVideo" href="#" target="_blank" rel="noopener noreferrer">▶ Ver a un bailarín real hacer este paso</a>
+            <button class="button secondary full" id="stepLearned" type="button">Marcar como aprendido ✓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="practice-section" id="rutinas">
+      <div class="practice-intro reveal"><p class="eyebrow">PEQUEÑOS PASOS, GRANDES LOGROS</p><h2>Tu próxima rutina<br/>empieza aquí.</h2><p>Dedica unos minutos, sigue las instrucciones y avanza a tu propio ritmo. No necesitas experiencia.</p><div class="practice-decoration">DANCE<br/><span>EVERY DAY</span></div></div>
+      <div class="routine-panel reveal"><div class="panel-top"><span class="pill">RUTINA DESTACADA</span><span class="duration">◷ 10 minutos</span></div><div class="routine-visual"><div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="routine-play">▶</span><span class="routine-caption">MOVE YOUR WAY</span></div><h3 id="routineTitle">Ritmo para principiantes</h3><p id="routineDescription">Calienta, encuentra el pulso y practica una secuencia sencilla.</p><div class="routine-meta"><span>● Nivel principiante</span><span>● Sin equipo</span></div><button class="button primary full" id="startRoutine">Comenzar rutina <span>→</span></button><div class="steps hidden" id="routineSteps"><h4>¡Vamos paso a paso!</h4><ol><li>Calienta hombros y piernas durante 2 minutos.</li><li>Marca el ritmo con pasos laterales durante 3 minutos.</li><li>Practica una secuencia de cuatro tiempos durante 3 minutos.</li><li>Respira, estira suavemente y celebra tu avance.</li></ol><button class="button secondary full" id="completeRoutine">Marcar como completada ✓</button></div></div>
+    </section>
+
+    <section class="game-section" id="juego">
+      <div class="game-intro reveal">
+        <p class="eyebrow">COMPITE CONTIGO MISMO</p>
+        <h2>Juega <span class="gradient-text">DanceBeat.</span></h2>
+        <p>Escucha la canción y toca cada nota justo cuando suena: las notas caen al ritmo de la melodía. Supera tu propio puntaje. A medida que subís de nivel, desbloqueás coreografías nuevas.</p>
+        <div class="game-stats">
+          <div><strong id="bestScoreDisplay">0</strong><span>mejor puntaje</span></div>
+          <div><strong id="levelBadge">Principiante</strong><span>tu nivel</span></div>
+        </div>
+        <div class="difficulty-select" id="difficultySelect" role="group" aria-label="Elegir dificultad">
+          <button class="chip active" data-difficulty="facil" type="button">Fácil</button>
+          <button class="chip" data-difficulty="medio" type="button">Medio</button>
+          <button class="chip" data-difficulty="dificil" type="button">Difícil</button>
+        </div>
+        <button class="button primary full" id="startGame" type="button">▶ Comenzar juego</button>
+      </div>
+      <div class="game-panel reveal">
+        <div class="game-hud">
+          <span>Puntaje <strong id="gameScore">0</strong></span>
+          <span>Combo <strong id="gameCombo">0</strong></span>
+          <span id="gameRatingFlash" class="rating-flash"></span>
+        </div>
+        <div class="game-board" id="gameBoard">
+          <div class="lane" data-lane="0"><div class="hit-zone"></div></div>
+          <div class="lane" data-lane="1"><div class="hit-zone"></div></div>
+          <div class="lane" data-lane="2"><div class="hit-zone"></div></div>
+          <div class="lane" data-lane="3"><div class="hit-zone"></div></div>
+          <div class="game-overlay" id="gameOverlay"><p>Elige dificultad y presiona «Comenzar juego». ¡Sube el volumen! 🎧</p></div>
+          <div class="game-result hidden" id="gameResult">
+            <h3 id="resultTitle">¡Resultado!</h3>
+            <p id="resultScore">Puntaje: 0</p>
+            <p id="resultDetail"></p>
+            <button class="button primary" id="playAgain" type="button">Jugar otra vez</button>
+          </div>
+        </div>
+        <div class="lane-buttons" id="laneButtons">
+          <button class="lane-btn" data-lane="0" type="button">D</button>
+          <button class="lane-btn" data-lane="1" type="button">F</button>
+          <button class="lane-btn" data-lane="2" type="button">J</button>
+          <button class="lane-btn" data-lane="3" type="button">K</button>
+        </div>
+        <p class="game-hint">En computadora puedes usar las teclas D F J K. En celular, toca los botones de color.</p>
+      </div>
+    </section>
+
+    <section class="progress-section" id="progreso">
+      <div class="reveal"><p class="eyebrow">CADA PASO CUENTA</p><h2>Tu progreso, <span class="gradient-text">tu historia.</span></h2><p>Guarda tus rutinas completadas y tus puntajes en este dispositivo.</p></div>
+      <div class="progress-card reveal">
+        <div class="progress-row">
+          <div class="progress-icon">✦</div>
+          <div><strong id="completedCount">0</strong><span>rutinas completadas</span></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-icon">♦</div>
+          <div><strong id="bestScoreMini">0</strong><span>mejor puntaje DanceBeat</span></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-icon">☄</div>
+          <div><strong id="learnedCount">0</strong><span>pasos aprendidos</span></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-icon">☾</div>
+          <div><strong id="meditationMinutes">0</strong><span>minutos de calma</span></div>
+        </div>
+        <span class="level-chip" id="levelChip">Principiante</span>
+        <button id="resetProgress" class="text-button">Reiniciar progreso</button>
+      </div>
+    </section>
+
+    <section class="music-section" id="musica">
+      <div class="music-copy reveal">
+        <p class="eyebrow">AMBIENTA TU PRÁCTICA</p>
+        <h2>Zona <span class="gradient-text">musical.</span></h2>
+        <p>Busca una canción y escucha un adelanto de 30 segundos mientras practicas tu rutina. Esta sección consulta la API pública de iTunes Search.</p>
+        <form class="music-search" id="musicForm">
+          <input type="search" id="musicQuery" name="q" placeholder="Buscar canción o artista…" autocomplete="off" />
+          <button class="button primary" type="submit">Buscar</button>
+        </form>
+        <p class="music-status" id="musicStatus">Prueba con «reggaeton», «salsa» o tu artista favorito.</p>
+      </div>
+      <div class="music-results" id="musicResults"></div>
+    </section>
+
+    <section class="calm-section" id="calma">
+      <div class="section-heading reveal"><div><p class="eyebrow">RESPIRA · RELAJA · FLUYE</p><h2>Centro de <span class="gradient-text">calma.</span></h2></div><p>Escucha música real de relajación o crea tu propio ambiente de sonidos. Elige un temporizador y sigue la respiración.</p></div>
+      <div class="calm-grid">
+        <div class="calm-breath reveal">
+          <div class="breath-orb" id="breathOrb"><div class="breath-ring"></div><div class="breath-core"><span id="breathText">Listo</span></div></div>
+          <p class="breath-help" id="breathHelp">Pulsa “Comenzar” y sigue el círculo: inhala cuando crece, exhala cuando se encoge.</p>
+          <div class="calm-time" id="calmTime" aria-live="off">10:00</div>
+          <div class="calm-timer" id="calmDuration" role="group" aria-label="Duración">
+            <button class="chip" data-min="5" type="button">5 min</button>
+            <button class="chip active" data-min="10" type="button">10 min</button>
+            <button class="chip" data-min="15" type="button">15 min</button>
+            <button class="chip" data-min="20" type="button">20 min</button>
+          </div>
+          <button class="button primary full" id="calmStart" type="button">Comenzar meditación</button>
+        </div>
+        <div class="calm-mixer reveal">
+          <p class="mixer-title">Ambientes</p>
+          <div class="calm-presets" id="calmPresets" role="group" aria-label="Ambientes">
+            <button class="chip active" data-preset="profunda" type="button">🌌 Calma profunda</button>
+            <button class="chip" data-preset="lluvia" type="button">🌧 Lluvia suave</button>
+            <button class="chip" data-preset="oceano" type="button">🌊 Océano</button>
+            <button class="chip" data-preset="cuencos" type="button">🔔 Cuencos</button>
+            <button class="chip" data-preset="bosque" type="button">🍃 Bosque</button>
+          </div>
+          <p class="mixer-title real-title">Música real para meditar</p>
+          <div class="calm-presets" id="realChips" role="group" aria-label="Tipos de música real">
+            <button class="chip" data-q="piano relajante" type="button">🎹 Piano</button>
+            <button class="chip" data-q="música para meditar" type="button">🧘 Meditación</button>
+            <button class="chip" data-q="sonidos de la naturaleza" type="button">🌿 Naturaleza</button>
+            <button class="chip" data-q="zen spa relaxation" type="button">🪷 Zen</button>
+            <button class="chip" data-q="guitarra acústica relajante" type="button">🎸 Guitarra</button>
+          </div>
+          <p class="music-status" id="realStatus">Elige un tipo para cargar canciones reales (necesita internet).</p>
+          <div class="real-list" id="realList"></div>
+          <label class="toggle real-toggle"><input type="checkbox" id="realWithSession" checked /> Sonar junto con la meditación</label>
+          <p class="calm-note">Las canciones reales son adelantos de 30 segundos de iTunes: al terminar una pasa a la siguiente. Para la canción completa, búscala en tu app de música.</p>
+          <p class="mixer-title">Mezcla tu sonido</p>
+          <div class="mixer-rows" id="calmMixer"></div>
+          <label class="mixer-row master"><span>Volumen general</span><input type="range" id="calmMaster" min="0" max="100" value="70" aria-label="Volumen general" /></label>
+          <p class="calm-note">Tip: usa audífonos y busca un lugar cómodo. Cada minuto que medites se suma a tu progreso.</p>
+        </div>
+      </div>
+      <div class="calm-comments" id="comunidad">
+        <div class="section-heading reveal"><div><p class="eyebrow">DIARIO DE CALMA</p><h2>Comentarios del <span class="gradient-text">centro de calma.</span></h2></div><p>Cuéntanos cómo te sentiste con la meditación o qué música te ayudó. El administrador te responde aquí mismo.</p></div>
+        <div class="community-grid">
+        <div class="community-side reveal">
+          <form class="comment-form" id="commentForm" autocomplete="off">
+            <p class="mixer-title">Escribe tu comentario</p>
+            <label class="field"><span>Tu nombre</span><input id="commentName" type="text" maxlength="40" required placeholder="Ej. Ana" /></label>
+            <label class="field"><span>Tu comentario</span><textarea id="commentText" rows="4" maxlength="500" required placeholder="¿Cómo te sentiste? ¿Qué sonido te ayudó más?"></textarea></label>
+            <div class="field-foot"><small id="commentCounter">0 / 500</small><button class="button primary" type="submit">Publicar</button></div>
+            <p class="comment-error" id="commentError" role="alert"></p>
+          </form>
+          <div class="admin-box">
+            <div class="admin-status" id="adminStatus">Modo visitante</div>
+            <form id="adminForm" class="admin-form hidden" autocomplete="off">
+              <input id="adminPass" type="password" placeholder="Contraseña de administrador" aria-label="Contraseña de administrador" />
+              <button class="button secondary" type="submit">Entrar</button>
+            </form>
+            <button class="text-button admin-toggle" id="adminToggle" type="button">Soy administrador</button>
+            <p class="comment-error" id="adminError" role="alert"></p>
+          </div>
+          <p class="storage-note" id="storageNote"></p>
+        </div>
+        <div class="comment-feed reveal" id="commentFeed" aria-live="polite"></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="notify-section" id="notificaciones">
+      <div class="notify-copy reveal">
+        <p class="eyebrow">NO PIERDAS EL RITMO</p>
+        <h2>Activa tus <span class="gradient-text">recordatorios.</span></h2>
+        <p>Recibe un aviso cuando completes una rutina o superes tu puntaje, y prueba cómo se verían tus recordatorios de práctica.</p>
+      </div>
+      <div class="notify-card reveal">
+        <div class="notify-status" id="notifyStatus"><span class="live-dot" id="notifyDot"></span><span id="notifyStatusText">Notificaciones desactivadas</span></div>
+        <button class="button primary full" id="enableNotifications">Activar notificaciones</button>
+        <button class="button secondary full hidden" id="testNotification">Probar recordatorio</button>
+      </div>
+    </section>
+
+    <section class="offline-banner reveal"><div class="offline-symbol">◉</div><div><strong>Tu baile no se detiene.</strong><p>DanceFlow guarda sus archivos esenciales para que puedas abrir la aplicación incluso sin conexión. El buscador de música sí necesita internet.</p></div><span class="offline-tag">MODO OFFLINE</span></section>
+  </main>
+  <footer><a class="brand" href="#inicio"><span class="brand-mark">DF</span><span>Dance<span class="accent">Flow</span></span></a><span>Muévete a tu manera. © 2026 DanceFlow</span><a href="#inicio">Volver arriba ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script src="dancer.js"></script>
+  <script src="dance-steps.js"></script>
+  <script src="academy.js"></script>
+  <script src="gamemusic.js"></script>
+  <script src="game.js"></script>
+  <script src="music.js"></script>
+  <script src="meditation.js"></script>
+  <script src="comments.js"></script>
+</body>
+</html>
